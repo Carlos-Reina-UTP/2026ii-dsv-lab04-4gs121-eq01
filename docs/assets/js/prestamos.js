@@ -137,3 +137,6 @@ async function cargarPrestamos() {
     estadoPrestamos.append(reintentar);
   }
 }
+
+// TODO C6 Quita las barras de la línea siguiente cuando cargarPrestamos esté escrita.
+cargarPrestamos();
