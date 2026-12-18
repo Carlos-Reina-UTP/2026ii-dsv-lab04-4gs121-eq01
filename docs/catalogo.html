@@ -23,6 +23,10 @@
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/tablas.css">
     <link rel="stylesheet" href="assets/css/formularios.css">
+    <link rel="stylesheet" href="assets/css/lab04.css">
+    <script src="assets/js/menu.js" defer></script>
+    <script src="assets/js/catalogo.js" defer></script>
+    <script src="assets/js/prestamos.js" defer></script>
 </head>
 
 <body>
@@ -45,12 +49,10 @@
         </p>
     </header>
 
-    <nav aria-label="Secciones de esta página">
+    <nav id="menu" aria-label="Secciones de esta página">
         <h2>La biblioteca</h2>
         <ul>
-            <li><a href="./index.html">Préstamo a domicilio</a></li>
-            <li><a href="./catalogo.html" aria-current="page">Catálogo y préstamos</a></li>
-            <li><a href="./prestamo.html">Solicitar un préstamo</a></li>
+            <li><a href="index.html">Préstamo a domicilio</a></li>
         </ul>
     </nav>
         
@@ -61,6 +63,7 @@
 
         <section id="catalogo">
             <h2>Colección General</h2>
+            <p id="estado-catalogo" class="estado" role="status"></p>
 
             <div tabindex="0" role="region" aria-labelledby="cap-catalogo">
                 <table aria-describedby="nota-catalogo">
@@ -85,54 +88,14 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <th scope="row" id="lib-clean-code"><cite>Clean Code</cite></th>
-                            <td>Robert C. Martin</td>
-                            <td>2008</td>
-                            <td headers="lib-clean-code ej-sala">1</td>
-                            <td headers="lib-clean-code ej-dom ej-dom-total">3</td>
-                            <td headers="lib-clean-code ej-dom ej-dom-disp">2</td>
-                        </tr>
-                        <tr>
-                            <th scope="row" id="lib-eloquent-js"><cite>Eloquent JavaScript</cite></th>
-                            <td>Marijn Haverbeke</td>
-                            <td>2024</td>
-                            <td headers="lib-eloquent-js ej-sala">1</td>
-                            <td headers="lib-eloquent-js ej-dom ej-dom-total">2</td>
-                            <td headers="lib-eloquent-js ej-dom ej-dom-disp">0</td>
-                        </tr>
-                        <tr>
-                            <th scope="row" id="lib-html-css"><cite>HTML and CSS: Design and Build Websites</cite></th>
-                            <td>Jon Duckett</td>
-                            <td>2011</td>
-                            <td headers="lib-html-css ej-sala">1</td>
-                            <td headers="lib-html-css ej-dom ej-dom-total">4</td>
-                            <td headers="lib-html-css ej-dom ej-dom-disp">3</td>
-                        </tr>
-                        <tr>
-                            <th scope="row" id="lib-fundamentos-db"><cite>Fundamentos de bases de datos</cite></th>
-                            <td>Abraham Silberschatz</td>
-                            <td>2014</td>
-                            <td headers="lib-fundamentos-db ej-sala">1</td>
-                            <td headers="lib-fundamentos-db ej-dom ej-dom-total">2</td>
-                            <td headers="lib-fundamentos-db ej-dom ej-dom-disp">1</td>
-                        </tr>
-                        <tr>
-                            <th scope="row" id="lib-ingenieria-software"><cite>Ingeniería de software</cite></th>
-                            <td>Ian Sommerville</td>
-                            <td>2011</td>
-                            <td headers="lib-ingenieria-software ej-sala">1</td>
-                            <td headers="lib-ingenieria-software ej-dom ej-dom-total">3</td>
-                            <td headers="lib-ingenieria-software ej-dom ej-dom-disp">1</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="cuerpo-catalogo"></tbody>
                 </table>
             </div>
         </section>
 
         <section id="mis-prestamos">
             <h2>Mis préstamos</h2>
+            <p id="estado-prestamos" class="estado" role="status"></p>
             
             <div tabindex="0" role="region" aria-labelledby="cap-prestamos">
                 <table aria-describedby="nota-prestamos">
@@ -145,31 +108,16 @@
                             <th scope="col">Prestado el</th>
                             <th scope="col">Devolver el</th>
                             <th scope="col">Renovaciones</th>
+                            <th scope="col">Renovar</th>
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <th scope="row"><cite>Clean Code</cite></th>
-                            <td>e.2</td>
-                            <td><time datetime="2026-11-03">3 nov. 2026</time></td>
-                            <td><time datetime="2026-11-24">24 nov. 2026</time></td>
-                            <td>1 de 3</td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><cite>Fundamentos de bases de datos</cite></th>
-                            <td>e.3</td>
-                            <td><time datetime="2026-10-20">20 oct. 2026</time></td>
-                            <td><time datetime="2026-11-27">27 nov. 2026</time></td>
-                            <td>3 de 3</td>
-                        </tr>
-
-                    </tbody>
+                    <tbody id="cuerpo-prestamos"></tbody>
 
                     <tfoot>
                         <tr>
-                            <th scope="row" colspan="4">Préstamos activos</th>
-                            <td>2</td>
+                            <th scope="row" colspan="5">Préstamos activos</th>
+                            <td id="total-prestamos">0</td>
                         </tr>
                     </tfoot>
                     
@@ -180,6 +128,7 @@
                 Cada préstamo se renueva hasta tres veces, siempre que la cuenta no 
                 tenga adeudos ni multas. El segundo préstamo ya no admite más renovaciones.
             </p>
+            <p id="aviso-renovacion" class="aviso" aria-live="polite"></p>
         </section>
 
     </main>
