@@ -7,8 +7,9 @@ const cuerpoCatalogo = document.querySelector("#cuerpo-catalogo");
 const estadoCatalogo = document.querySelector("#estado-catalogo");
 
 // B2 Función auxiliar YA RESUELTA: una celda <td> con su texto y, si se indica, su atributo headers.
-//   crearCeldaLibro("Jon Duckett")                → <td>Jon Duckett</td>
-//   crearCeldaLibro(1, "lib-3 ej-sala")           → <td headers="lib-3 ej-sala">1</td>
+crearCeldaLibro("Jon Duckett")                // <td>Jon Duckett</td>
+crearCeldaLibro(1, "lib-3 ej-sala")           // <td headers="lib-3 ej-sala">1</td>
+
 function crearCeldaLibro(texto, headers) {
   const td = document.createElement("td");
   td.textContent = texto;
@@ -18,13 +19,32 @@ function crearCeldaLibro(texto, headers) {
 
 // TODO B3 crearFilaLibro(libro, numero): un <tr> igual a los del Laboratorio 3.
 function crearFilaLibro(libro, numero) {
+  const id =`lib-${numero}`;
+  const fila = document.createElement("tr");
 
+  //Encabezado de fila: <th scope="row" id="lib-N">>cite>titulo</cite></th>
+  const th = document.createElement("th");
+  th.scope = "row";
+  th.id = id;
+  const cite = document.createElement("cite");
+  cite.textContent = libro.titulo;
+  th.append(cite);
+
+  //La celda de disponibles se crear aparte porque puede llevar la clase de agotado
+  const disponibles = crearCeldaLibro(libro.disponibles, `${id} ej-dom ej-dom-disp`);
+
+  if (libro.disponibles === 0) {
+    disponibles.classList.add("agotado");       // Antes lo ponian a mano
+  }
+
+  fila.append (
+    th,
+    crearCeldaLibro(libro.autor),
+    crearCeldaLibro(libro.anio),
+    crearCeldaLibro(libro.enSala, `${id} ej-sala`),
+    crearCeldaLibro(libro.ejemplares, `${id} ej-dom ej-dom-total`),
+    disponibles,
+  );
+  return fila;
 }
 
-// TODO B4 cargarCatalogo(): fetch, estados de carga y error, y las filas en la tabla.
-async function cargarCatalogo() {
-
-}
-
-// TODO B5 Quita las barras de la línea siguiente cuando cargarCatalogo esté escrita.
-// cargarCatalogo();
