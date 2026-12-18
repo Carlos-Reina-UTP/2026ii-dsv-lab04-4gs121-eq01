@@ -48,3 +48,30 @@ function crearFilaLibro(libro, numero) {
   return fila;
 }
 
+// TODO B4 cargarCatalogo(): fetch, estados de carga y error, y las filas en la tabla.
+async function cargarCatalogo() {
+  // Estado cargando
+  estadoCatalogo.classList.remove("con-error");
+  estadoCatalogo.textContent = "Cargando el catálogo...";
+  try {
+    const respuesta = await fetch("data/catalogo.json");
+    if (!respuesta.ok) {
+      throw new Error(`el servidor respondió ${respuesta.status}`);
+    }
+    const datos = await respuesta.json();
+    const filas = datos.libros.map((libro, i) => crearFilaLibro(libro, i + 1));
+    cuerpoCatalogo.replaceChildren(...filas);
+    estadoCatalogo.textContent = "";       // Todo bien: el estado se oculta solo
+  }
+  catch (error) {
+    console.error("Catálogo:", error);
+    estadoCatalogo.classList.add("con-error");
+    estadoCatalogo.textContent = "No se puede cargar el catálogo. ";
+    const reintentar = document.createElement("button");
+    reintentar.type = "button";
+    reintentar.textContent = "Reintentar";
+    reintentar.addEventListener("click", cargarCatalogo);      // Vuelve a intentarlo
+    estadoCatalogo.append(reintentar);
+  }
+}
+
