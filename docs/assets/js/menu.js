@@ -14,13 +14,15 @@ async function cargarMenu() {
 
     const documento = new DOMParser().parseFromString(texto, "text/html");
     const lista = documento.querySelector("ul");
-    
+
     const actual = location.pathname.split("/").pop() || "index.html";
     for (const enlace of lista.querySelectorAll("a")) {
       if (enlace.getAttribute("href") === actual) {
         enlace.setAttribute("aria-current", "page");
       }
     }
+
+    nav.querySelector("ul").replaceWith(lista);
   } catch (error) {
     console.warn("Se usa el menú de respaldo:", error.message);
   }
