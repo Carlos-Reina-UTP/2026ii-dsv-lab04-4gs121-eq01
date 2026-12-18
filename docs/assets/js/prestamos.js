@@ -113,3 +113,27 @@ cuerpoPrestamos.addEventListener("click", (evento) => {
     `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${prestamo.devolver}.`;
 });
 
+// TODO C5 cargarPrestamos(): fetch y estados, igual que el catálogo.
+async function cargarPrestamos() {
+  estadoPrestamos.classList.remove("con-error");
+  estadoPrestamos.textContent = "Cargando tus préstamos...";
+  try {
+    const respuesta = await fetch("data/cuenta.json");
+    if (!respuesta.ok) {
+      throw new Error(`el servidor respondió ${respuesta.status}`);
+    }
+    cuenta = await respuesta.json();
+    pintarPrestamos();
+    estadoPrestamos.textContent ="";
+  }
+  catch (error) {
+    console.error("Préstamos:", error);
+    estadoPrestamos.classList.add("con-error");
+    estadoPrestamos.textContent = "No se pudieron cargar tus préstamos. ";
+    const reintentar = document.createElement("button");
+    reintentar.type = "button";
+    reintentar.textContent = "Reintentar";
+    reintentar.addEventListener("click", cargarPrestamos);      // Vuelve a intentarlo
+    estadoPrestamos.append(reintentar);
+  }
+}
