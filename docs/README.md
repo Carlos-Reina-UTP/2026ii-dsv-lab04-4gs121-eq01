@@ -1,98 +1,35 @@
-# Laboratorio 3 — Préstamo a domicilio con estilo
+# Laboratorio 4 — Biblioteca universitaria interactiva · Paquete base
 
-**Biblioteca Universitaria**
-Desarrollo de Software V · Módulo III: Páginas web y CSS
+Desarrollo de Software V · Módulo IV: Interfaces interactivas con JavaScript
 Prof. José Peralta B. · Universidad Tecnológica de Panamá, Centro Regional de Veraguas
 
----
+## Cómo usar este paquete
 
-## Qué contiene este paquete
+1. Creen el repositorio nuevo del equipo `2026ii-dsv-lab04-4gs12N-eqEE` y suban en `docs/` el sitio de su Laboratorio 3.
+2. Copien encima el contenido de este paquete. **Solo agrega archivos**: no reemplaza páginas ni hojas del Laboratorio 3.
+3. Hagan los cambios de HTML de abajo.
+4. Trabajen siempre con **Live Server**: `fetch` no funciona con doble clic (`file://`).
 
-| Archivo | Qué es |
-| --- | --- |
-| `assets/css/base.css` | Hoja del integrante A: variables, tipografía, cabecera, menú, distribución y pie. Con sus secciones comentadas y vacías. |
-| `assets/css/tablas.css` | Hoja del integrante B: las dos tablas del catálogo. |
-| `assets/css/formularios.css` | Hoja del integrante C: el formulario de préstamo. |
-| `assets/fonts/lora-700.woff2` | Fuente Lora (negrita) para los títulos, alojada en el sitio. |
-| `assets/fonts/OFL.txt` | Licencia de la fuente (SIL Open Font License). Se conserva junto a ella. |
-| `README.md` | Este archivo. Sustituye al del Laboratorio 2. |
+| Archivo | Qué es | Quién |
+| --- | --- | --- |
+| `menu.html` | El menú del sitio, escrito una sola vez | A |
+| `data/catalogo.json`, `data/cuenta.json` | Los datos que antes estaban escritos en las tablas | — |
+| `assets/css/lab04.css` | Estados de carga, avisos y botón Renovar | — |
+| `assets/js/menu.js` | Carga el menú en las tres páginas | A |
+| `assets/js/catalogo.js` | Tabla «Colección General» | B |
+| `assets/js/prestamos.js` | Tabla «Mis préstamos» y renovación | C |
 
-## Qué vas a construir
+## Cambios de HTML
 
-El sitio del Laboratorio 2 **con su diseño**: las mismas tres páginas, sin
-contenido nuevo, ahora con tres hojas de estilo escritas por el equipo, solo
-con CSS (sin Bootstrap ni otro framework).
+**Las tres páginas**
+- Antes de `</head>`: `<link rel="stylesheet" href="assets/css/lab04.css">` y `<script src="assets/js/menu.js" defer></script>`.
+- El `<nav>` recibe `id="menu"` y su lista queda con **un solo** enlace, a `index.html`: es el menú de respaldo.
 
-| Ejercicio | Hoja | Página donde se ve | Qué practica |
-| --- | --- | --- | --- |
-| E01 | `base.css` | Las tres | Variables, fuente propia, cabecera y menú con Flexbox, distribución con Grid y *Mobile First*. |
-| E02 | `tablas.css` | `catalogo.html` | Tablas legibles y adaptables: contenedor desplazable, columna fija con `sticky`, estados. |
-| E03 | `formularios.css` | `prestamo.html` | Formulario en una columna en el teléfono y dos desde 48em, estados de validación y objetivos de 24 px. |
+**catalogo.html**
+- Además: `<script src="assets/js/catalogo.js" defer></script>` y `<script src="assets/js/prestamos.js" defer></script>`.
+- Bajo cada `<h2>` de las tablas, un `<p class="estado" role="status">` con `id="estado-catalogo"` y `id="estado-prestamos"`.
+- Los dos `<tbody>` quedan **vacíos**, con `id="cuerpo-catalogo"` e `id="cuerpo-prestamos"`. Se borran las filas escritas a mano (y con ellas las clases `agotado` y `limite`).
+- En la tabla de préstamos: una columna más en el `<thead>`, `<th scope="col">Renovar</th>`; en el `<tfoot>`, `colspan="5"` y la celda del total con `id="total-prestamos"`.
+- Después de la nota de préstamos: `<p id="aviso-renovacion" class="aviso" aria-live="polite"></p>`.
 
-## Se trabaja en equipo
-
-Los mismos equipos del Laboratorio 2, en un **repositorio nuevo**:
-
-| Dónde | Qué va |
-| --- | --- |
-| `2026ii-dsv-lab03-4gs121-eqEE` | El repositorio del equipo para este laboratorio. Parte de una copia del `docs/` del Laboratorio 2. |
-| `docs/modulos/m03-css/lab03-biblioteca/` | La copia final en el portafolio de **cada** integrante. |
-
-## Dónde va
-
-```
-lab03-biblioteca/
-├── README.md                 ← este archivo
-├── index.html                ← nuevas hojas y aria-current
-├── catalogo.html             ← ídem + dos clases de estado
-├── prestamo.html             ← nuevas hojas y aria-current
-└── assets/
-    ├── css/
-    │   ├── base.css          ← E01 (A)
-    │   ├── tablas.css        ← E02 (B)
-    │   └── formularios.css   ← E03 (C)
-    ├── fonts/                ← Lora y su licencia
-    └── img/logo-biblioteca.svg
-```
-
-`biblioteca-base.css` del Laboratorio 2 **se elimina**: la sustituyen las tres
-hojas.
-
-## Cómo empezar
-
-1. Un integrante crea el repositorio del equipo, público, añade a los demás
-   como colaboradores y sube el `docs/` del Laboratorio 2.
-2. En una primera rama, ese integrante sustituye el `README.md`, copia la
-   carpeta `assets/` de este paquete, elimina `biblioteca-base.css` y enlaza
-   las tres hojas en las tres páginas. La fusiona con un pull request.
-3. Después, cada integrante trabaja su hoja en una rama propia; la integra
-   con un pull request que revisa otro integrante.
-
-## Antes de entregar
-
-1. Revisa las tres páginas a **320 px**, a **768 px** y a **1280 px** con el
-   modo dispositivo (**Ctrl+Shift+M**) y la consola abierta (**F12** o
-   **Ctrl+Shift+I**): sin desplazamiento horizontal y sin recursos bloqueados.
-2. Valida las tres hojas en <https://jigsaw.w3.org/css-validator/> y pasa
-   Lighthouse (accesibilidad 90 o más) en las tres páginas.
-3. Cada integrante copia la versión final en
-   `docs/modulos/m03-css/lab03-biblioteca/` de su portafolio y registra la
-   ficha del laboratorio en `docs/modulos/index.html`.
-4. Confirma y sube, desde tu portafolio:
-
-   ```bash
-   git add docs/modulos/m03-css/lab03-biblioteca docs/modulos/index.html
-   git commit -m "Laboratorio 3: diseño del sitio de préstamo a domicilio"
-   git push
-   ```
-
-5. Cada integrante sube a Moodle la evidencia del equipo, con **su** nombre de
-   archivo (`4GS121-NN_Apellido-Nombre_M03_Lab03.pdf`) y **sus** conclusiones.
-
-## Recuerda
-
-- Los datos del equipo siguen **en la cabecera** de las tres páginas.
-- La política de seguridad no cambia: la fuente va alojada en el sitio, así que
-  `'self'` basta.
-- Nada de `!important`, de anchos fijos en `px` para el diseño ni de
-  `user-scalable=no`.
+La CSP **no cambia**: `fetch` pide archivos del propio sitio y eso ya lo permite `default-src 'self'`.
