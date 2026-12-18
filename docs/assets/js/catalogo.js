@@ -75,3 +75,5 @@ async function cargarCatalogo() {
   }
 }
 
+// TODO B5 Quita las barras de la línea siguiente cuando cargarCatalogo esté escrita.
+cargarCatalogo();
