@@ -88,3 +88,9 @@ function crearFilaPrestamo(prestamo, indice) {
   fila.append(th, ejemplar, prestado, devolver, renovaciones, accion);
   return fila;
 }
+
+// TODO C3 pintarPrestamos(): coloca las filas y actualiza el total.
+function pintarPrestamos() {
+  cuerpoPrestamos.replaceChildren(...cuenta.prestamos.map(crearFilaPrestamo));
+  totalPrestamos.textContent = cuenta.prestamos.length;
+}
