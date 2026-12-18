@@ -4,7 +4,17 @@
 
 // TODO A1 a A4 cargarMenu(): sigue el molde de la guía.
 async function cargarMenu() {
+  const nav = document.querySelector("#menu");
+  try {
+    const respuesta = await fetch("menu.html");
+    if (!respuesta.ok) {
+      throw new Error(`menu.html respondió ${respuesta.status}`);
+    }
+    const texto = await respuesta.text();
 
+  } catch (error) {
+    console.warn("Se usa el menú de respaldo:", error.message);
+  }
 }
 
 cargarMenu();
