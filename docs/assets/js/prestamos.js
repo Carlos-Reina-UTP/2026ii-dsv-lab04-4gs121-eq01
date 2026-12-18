@@ -33,26 +33,8 @@ function sumarDias(iso, dias) {
 
 // TODO C1 motivoParaNoRenovar(prestamo): "" si se puede renovar, o el motivo si no.
 function motivoParaNoRenovar(prestamo) {
-
+  if (cuenta.adeudos) return "Tienes adeudos pendientes.";
+  if (cuenta.multas > 0) return "Tienes multas sin pagar.";
+  if (prestamo.renovaciones >= MAX_RENOVACIONES) return "Ya usaste las tres renovaciones.";
+  return "";              // Se puede renovar 
 }
-
-// TODO C2 crearFilaPrestamo(prestamo, indice): un <tr> con seis celdas y el botón «Renovar».
-function crearFilaPrestamo(prestamo, indice) {
-
-}
-
-// TODO C3 pintarPrestamos(): coloca las filas y actualiza el total.
-function pintarPrestamos() {
-
-}
-
-// TODO C4 UN solo manejador "click" en cuerpoPrestamos para todos los «Renovar».
-
-
-// TODO C5 cargarPrestamos(): fetch y estados, igual que el catálogo.
-async function cargarPrestamos() {
-
-}
-
-// TODO C6 Quita las barras de la línea siguiente cuando cargarPrestamos esté escrita.
-// cargarPrestamos();
