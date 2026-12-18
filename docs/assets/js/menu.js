@@ -12,6 +12,9 @@ async function cargarMenu() {
     }
     const texto = await respuesta.text();
 
+    const documento = new DOMParser().parseFromString(texto, "text/html");
+    const lista = documento.querySelector("ul");
+    
   } catch (error) {
     console.warn("Se usa el menú de respaldo:", error.message);
   }
